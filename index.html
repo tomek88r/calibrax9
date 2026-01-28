@@ -1,0 +1,2643 @@
+﻿
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Calibra</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            touch-action: manipulation;
+        }
+        
+        html {
+            font-size: 14px;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.4;
+            padding: 8px;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            min-height: calc(100vh - 16px);
+        }
+        
+        header {
+            background: white;
+            color: #2c3e50;
+            padding: 18px 16px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+        }
+        
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 3px solid white;
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            bottom: 2px;
+            right: 2px;
+            box-shadow: 0 0 0 2px #4a90e2;
+        }
+        
+        .app-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.5px;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .app-name span {
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn {
+            background: white;
+            color: #4a90e2;
+            border: 2px solid #4a90e2;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            margin: 4px 0;
+            font-weight: 600;
+            transition: all 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .btn:hover, .btn:active {
+            background: #f0f8ff;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+        
+        .btn-danger:hover, .btn-danger:active {
+            background: #fff5f5;
+        }
+        
+        .btn-success {
+            color: #28a745;
+            border-color: #28a745;
+        }
+        
+        .btn-success:hover, .btn-success:active {
+            background: #f0fff4;
+        }
+        
+        .btn-secondary {
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+        
+        .btn-secondary:hover, .btn-secondary:active {
+            background: #f8f9fa;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 0.85rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e1e5eb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        .search-box {
+            margin-bottom: 10px;
+            position: sticky;
+            top: 4px;
+            z-index: 100;
+        }
+        
+        .search-box input {
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e1e5eb;
+        }
+        
+        .equipment-item {
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border-left: 4px solid #4a90e2;
+            position: relative;
+            transition: all 0.2s;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            border: 1px solid #eef2f7;
+        }
+        
+        .equipment-item:active {
+            transform: scale(0.98);
+        }
+        
+        .equipment-item.warning {
+            border-left-color: #ffc107;
+            border-color: #ffeaa7;
+        }
+        
+        .equipment-item.danger {
+            border-left-color: #dc3545;
+            border-color: #f8d7da;
+        }
+        
+        .equipment-item.calibration {
+            border-left-color: #6f42c1;
+            border-color: #e2d9f3;
+        }
+        
+        .equipment-item.unused {
+            border-left-color: #6c757d;
+            border-color: #e9ecef;
+        }
+        
+        .equipment-item.lost {
+            border-left-color: #343a40;
+            border-color: #e2e3e5;
+        }
+        
+        .equipment-item.damaged {
+            border-left-color: #495057;
+            border-color: #dee2e6;
+        }
+        
+        .item-number {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            color: #495057;
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        
+        .item-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        
+        .item-detail {
+            background: #f8fafc;
+            padding: 2px 8px;
+            border-radius: 4px;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #eef2f7;
+        }
+        
+        .item-detail:hover, .item-detail:active {
+            background: #eef2f7;
+            transform: translateY(-1px);
+        }
+        
+        .item-status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: white;
+            min-width: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .item-status:hover, .item-status:active {
+            transform: scale(1.1);
+        }
+        
+        .status-days {
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+        }
+        
+        .status-days.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ffa000 100%);
+        }
+        
+        .status-days.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+        
+        .status-text {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        }
+        
+        .status-text.calibration {
+            background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+        }
+        
+        .status-text.unused {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        }
+        
+        .status-text.lost {
+            background: linear-gradient(135deg, #343a40 0%, #23272b 100%);
+        }
+        
+        .status-text.damaged {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .status-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 16px;
+            text-align: center;
+            display: none;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .filters-container {
+            display: flex;
+            gap: 8px;
+            margin: 10px 16px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .filter-select {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            font-size: 0.85rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background: white;
+            border: 1px solid #e1e5eb;
+            border-radius: 8px;
+        }
+        
+        .action-bar {
+            display: flex;
+            gap: 8px;
+            margin: 10px 16px;
+        }
+        
+        .action-bar .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.85rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+        
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            z-index: 1000;
+            padding: 10px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideDown 0.3s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eef2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            border-radius: 16px 16px 0 0;
+            z-index: 1;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .modal-actions-top {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        
+        .modal-actions-top .btn {
+            flex: 1;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .close-modal:hover, .close-modal:active {
+            background: #f8f9fa;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eef2f7;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 130px;
+            flex-shrink: 0;
+            color: #495057;
+            font-size: 0.85rem;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #212529;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .detail-value:hover, .detail-value:active {
+            color: #4a90e2;
+        }
+        
+        .detail-value.clickable {
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 3px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .modal-actions .btn {
+            flex: 1;
+        }
+        
+        #excel-input {
+            display: none;
+        }
+        
+        #image-input {
+            display: none;
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+            z-index: 100;
+            transition: all 0.2s;
+            -webkit-user-select: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fab:hover, .fab:active {
+            background: linear-gradient(135deg, #357ae8 0%, #2768d4 100%);
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.5);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .main-content {
+            padding: 0 16px 16px;
+        }
+        
+        /* Poprawiony styl dla miniaturek - bez ikony aparatu */
+        .thumbnail-container {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8f9fa;
+            border: 1px solid #eef2f7;
+        }
+        
+        .item-with-thumbnail {
+            padding-left: 64px !important;
+        }
+        
+        .thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .thumbnail-placeholder {
+            display: none; /* Ukrywamy placeholder */
+        }
+        
+        .thumbnail-upload {
+            margin-top: 12px;
+            padding: 12px;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8f9fa;
+        }
+        
+        .thumbnail-upload:hover, .thumbnail-upload:active {
+            background: #e9ecef;
+            border-color: #4a90e2;
+        }
+        
+        .thumbnail-preview {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: none;
+        }
+        
+        .thumbnail-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .thumbnail-controls .btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 0.8rem;
+        }
+        
+        /* Kamera */
+        .camera-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: black;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .camera-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .camera-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+        
+        .camera-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        .camera-capture {
+            background: white;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .camera-capture:active {
+            transform: scale(0.9);
+        }
+        
+        .camera-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+        
+        .camera-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.1s;
+        }
+        
+        .flash-animation {
+            animation: flash 0.3s;
+        }
+        
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        .camera-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+            z-index: 10;
+        }
+        
+        .camera-switch {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Ekran logowania */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .login-subtitle {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        
+        .login-input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #4a90e2 0%, #357ae8 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover, .login-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .login-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .user-info {
+            position: absolute;
+            top: 18px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 480px) {
+            html {
+                font-size: 13px;
+            }
+            
+            body {
+                padding: 4px;
+                background: white;
+            }
+            
+            .container {
+                border-radius: 12px;
+                box-shadow: none;
+                min-height: calc(100vh - 8px);
+            }
+            
+            header {
+                padding: 16px 12px;
+            }
+            
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .app-name {
+                font-size: 1.4rem;
+            }
+            
+            .modal-overlay {
+                padding: 5px;
+            }
+            
+            .modal-content {
+                margin-top: 10px;
+                max-height: 95vh;
+            }
+            
+            .equipment-item {
+                padding: 10px;
+                margin-bottom: 5px;
+                min-height: 65px;
+            }
+            
+            .item-number {
+                font-size: 0.9rem;
+            }
+            
+            .item-name {
+                font-size: 0.8rem;
+            }
+            
+            .item-details {
+                font-size: 0.7rem;
+                gap: 4px;
+            }
+            
+            .item-status {
+                top: 10px;
+                right: 10px;
+                font-size: 0.65rem;
+                min-width: 30px;
+            }
+            
+            .fab {
+                bottom: 20px;
+                right: 20px;
+                width: 56px;
+                height: 56px;
+                font-size: 1.6rem;
+            }
+            
+            .search-box {
+                top: 2px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 4px;
+            }
+            
+            .filters-container {
+                margin: 8px 12px;
+                gap: 6px;
+            }
+            
+            .filter-select {
+                min-width: 110px;
+                padding: 8px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .action-bar {
+                margin: 8px 12px;
+                flex-wrap: wrap;
+            }
+            
+            .action-bar .btn {
+                flex: 1 1 calc(33.333% - 5px);
+                min-width: 0;
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+            
+            .modal-actions-top {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .main-content {
+                padding: 0 12px 12px;
+            }
+            
+            .status-message {
+                margin: 8px 12px;
+            }
+            
+            .thumbnail-container {
+                width: 36px;
+                height: 36px;
+                left: 10px;
+                top: 10px;
+            }
+            
+            .item-with-thumbnail {
+                padding-left: 56px !important;
+            }
+            
+            .camera-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .camera-controls {
+                bottom: 20px;
+                gap: 15px;
+            }
+            
+            .login-box {
+                padding: 20px;
+            }
+            
+            .user-info {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            html {
+                font-size: 12px;
+            }
+            
+            .action-bar .btn {
+                flex: 1 1 calc(50% - 4px);
+            }
+        }
+        
+        /* Obsługa zoomu dwoma palcami */
+        body.zooming {
+            touch-action: pan-x pan-y;
+        }
+        
+        /* Dla bardzo małych ekranów */
+        @media (max-height: 600px) {
+            .equipment-item {
+                padding: 8px;
+                min-height: 60px;
+            }
+            
+            .modal-content {
+                max-height: 85vh;
+            }
+            
+            .camera-controls {
+                bottom: 15px;
+            }
+        }
+        
+        /* Styl dla użytkowników z uprawnieniami tylko do odczytu */
+        .readonly-mode .btn-danger,
+        .readonly-mode .btn-success,
+        .readonly-mode #add-equipment,
+        .readonly-mode #import-excel,
+        .readonly-mode #clear-all,
+        .readonly-mode .thumbnail-controls,
+        .readonly-mode .camera-switch,
+        .readonly-mode .camera-capture {
+            display: none !important;
+        }
+        
+        .readonly-mode .item-detail,
+        .readonly-mode .item-status,
+        .readonly-mode .detail-value.clickable {
+            cursor: default;
+        }
+        
+        .readonly-mode .item-detail:hover,
+        .readonly-mode .item-detail:active,
+        .readonly-mode .item-status:hover,
+        .readonly-mode .item-status:active,
+        .readonly-mode .detail-value.clickable:hover,
+        .readonly-mode .detail-value.clickable:active {
+            transform: none;
+            background: initial;
+            color: initial;
+        }
+        
+        .readonly-mode .equipment-item:active {
+            transform: scale(1);
+        }
+        
+        .readonly-mode input,
+        .readonly-mode select,
+        .readonly-mode textarea {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .readonly-mode .btn {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border-color: #dee2e6;
+            cursor: not-allowed;
+        }
+        
+        .readonly-mode .btn:hover,
+        .readonly-mode .btn:active {
+            transform: none;
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ekran logowania -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="logo-icon" style="transform: scale(1.5);"></div>
+            </div>
+            <div class="login-title">Calibra</div>
+            <div class="login-subtitle">System zarządzania sprzętem</div>
+            
+            <input type="text" id="login-username" class="login-input" placeholder="Nazwa użytkownika" autocomplete="username">
+            <input type="password" id="login-password" class="login-input" placeholder="Hasło" autocomplete="current-password">
+            
+            <button class="login-btn" id="login-button">Zaloguj się</button>
+            
+            <div id="login-error" class="login-error"></div>
+            
+            <div style="margin-top: 20px; font-size: 0.8rem; color: #6c757d;">
+                Skontaktuj się z administratorem aby otrzymać dostęp
+            </div>
+        </div>
+    </div>
+
+    <!-- Główna aplikacja -->
+    <div id="app-container" class="container hidden">
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                </div>
+                <div class="app-name"><span>Calibra</span></div>
+            </div>
+            
+            <div class="user-info">
+                <span id="current-user"></span>
+                <button class="logout-btn" id="logout-button" onclick="logout()">Wyloguj</button>
+            </div>
+        </header>
+        
+        <div id="status-message" class="status-message"></div>
+        
+        <div class="action-bar">
+            <button class="btn" id="export-excel">Eksportuj</button>
+            <button class="btn" id="import-excel">Importuj</button>
+            <button class="btn btn-danger" id="clear-all">Wyczyść</button>
+        </div>
+        
+        <input type="file" id="excel-input" accept=".xlsx, .xls, .csv">
+        <input type="file" id="image-input" accept="image/*" capture="environment">
+        
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Szukaj...">
+        </div>
+        
+        <div class="filters-container">
+            <select id="filter-location" class="filter-select">
+                <option value="">Wszystkie lokalizacje</option>
+            </select>
+            <select id="filter-status" class="filter-select">
+                <option value="">Wszystkie statusy</option>
+                <option value="active">Aktywny</option>
+                <option value="calibration">W kalibracji</option>
+                <option value="unused">Nieużywany</option>
+                <option value="lost">Zagubiony</option>
+                <option value="damaged">Uszkodzony</option>
+            </select>
+        </div>
+        
+        <div class="main-content">
+            <div id="equipment-list">
+                <!-- Lista będzie generowana dynamicznie -->
+            </div>
+        </div>
+        
+        <div id="modal-container">
+            <!-- Modal będzie generowany dynamicznie -->
+        </div>
+        
+        <!-- Kamera -->
+        <div id="camera-container" class="hidden">
+            <!-- Kamera będzie generowana dynamicznie -->
+        </div>
+        
+        <button class="fab" id="add-equipment">+</button>
+    </div>
+
+    <!-- Biblioteka do obsługi Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script>
+        // Zmienne globalne
+        let equipmentList = [];
+        let currentEditingId = null;
+        let currentImageFile = null;
+        let cameraStream = null;
+        let useFrontCamera = false;
+        let currentUser = null;
+
+        // Elementy DOM
+        const equipmentListDiv = document.getElementById('equipment-list');
+        const modalContainer = document.getElementById('modal-container');
+        const cameraContainer = document.getElementById('camera-container');
+        const searchInput = document.getElementById('search-input');
+        const statusMessage = document.getElementById('status-message');
+        const excelInput = document.getElementById('excel-input');
+        const imageInput = document.getElementById('image-input');
+        const addEquipmentBtn = document.getElementById('add-equipment');
+        const exportExcelBtn = document.getElementById('export-excel');
+        const importExcelBtn = document.getElementById('import-excel');
+        const clearAllBtn = document.getElementById('clear-all');
+        const filterLocation = document.getElementById('filter-location');
+        const filterStatus = document.getElementById('filter-status');
+
+        // Elementy logowania
+        const loginScreen = document.getElementById('login-screen');
+        const appContainer = document.getElementById('app-container');
+        const loginButton = document.getElementById('login-button');
+        const logoutButton = document.getElementById('logout-button');
+        const loginUsername = document.getElementById('login-username');
+        const loginPassword = document.getElementById('login-password');
+        const loginError = document.getElementById('login-error');
+        const currentUserSpan = document.getElementById('current-user');
+
+        // Lista uprawnionych użytkowników z różnymi poziomami dostępu
+        const authorizedUsers = [
+            { username: "t.ludwiczak", password: "samsung1", name: "Administrator", readOnly: false },
+            { username: "r.gehrke", password: "samsung2026", name: "Użytkownik 1", readOnly: false },
+            { username: "user", password: "samsung26", name: "Użytkownik 2", readOnly: true }
+        ];
+
+        // Funkcja do kompresji obrazka do Base64
+        function compressImageToBase64(file, maxWidth, maxHeight, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        // Zachowaj proporcje
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width = Math.round((width * maxHeight) / height);
+                                height = maxHeight;
+                            }
+                        }
+                        
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        const base64 = canvas.toDataURL('image/jpeg', quality);
+                        console.log(`Obrazek skompresowany: ${width}x${height}, rozmiar: ${Math.round(base64.length / 1024)}KB`);
+                        resolve(base64);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Inicjalizacja aplikacji
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sprawdź czy użytkownik jest już zalogowany (z localStorage)
+            const savedUser = localStorage.getItem('calibra_user');
+            if (savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    loginUser(user);
+                } catch (e) {
+                    localStorage.removeItem('calibra_user');
+                }
+            }
+            
+            setupEventListeners();
+            
+            // Ustawienie obsługi zoomu dwoma palcami
+            setupPinchZoom();
+        });
+
+        // Logowanie użytkownika
+        function loginUser(user) {
+            currentUser = user;
+            currentUserSpan.textContent = `Witaj, ${user.name}`;
+            loginScreen.classList.add('hidden');
+            appContainer.classList.remove('hidden');
+            
+            // Ustaw tryb tylko do odczytu jeśli wymagane
+            if (user.readOnly) {
+                appContainer.classList.add('readonly-mode');
+                showStatus('Tryb tylko do odczytu - brak możliwości edycji', 'info');
+            } else {
+                appContainer.classList.remove('readonly-mode');
+            }
+            
+            // Zapisz w localStorage
+            localStorage.setItem('calibra_user', JSON.stringify(user));
+        }
+
+        // Wylogowanie
+        function logout() {
+            if (confirm('Czy na pewno chcesz się wylogować?')) {
+                currentUser = null;
+                localStorage.removeItem('calibra_user');
+                loginScreen.classList.remove('hidden');
+                appContainer.classList.add('hidden');
+                appContainer.classList.remove('readonly-mode');
+                loginUsername.value = '';
+                loginPassword.value = '';
+                loginError.style.display = 'none';
+            }
+        }
+
+        // Ustawienie nasłuchiwaczy zdarzeń
+        function setupEventListeners() {
+            // Logowanie
+            loginButton.addEventListener('click', function() {
+                const username = loginUsername.value.trim();
+                const password = loginPassword.value.trim();
+                
+                if (!username || !password) {
+                    loginError.textContent = 'Wpisz nazwę użytkownika i hasło';
+                    loginError.style.display = 'block';
+                    return;
+                }
+                
+                // Sprawdź czy użytkownik jest na liście
+                const user = authorizedUsers.find(u => 
+                    u.username === username && u.password === password
+                );
+                
+                if (user) {
+                    loginUser(user);
+                } else {
+                    loginError.textContent = 'Nieprawidłowa nazwa użytkownika lub hasło';
+                    loginError.style.display = 'block';
+                }
+            });
+            
+            // Logowanie po naciśnięciu Enter
+            loginPassword.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginButton.click();
+                }
+            });
+            
+            // Reszta event listenerów tylko jeśli zalogowany
+            addEquipmentBtn.addEventListener('click', showAddEquipmentForm);
+            
+            exportExcelBtn.addEventListener('click', exportToExcel);
+            importExcelBtn.addEventListener('click', importFromExcel);
+            clearAllBtn.addEventListener('click', clearAllData);
+            excelInput.addEventListener('change', handleExcelImport);
+            
+            searchInput.addEventListener('input', renderEquipmentList);
+            filterLocation.addEventListener('change', renderEquipmentList);
+            filterStatus.addEventListener('change', renderEquipmentList);
+            
+            // Obsługa przesyłania obrazków
+            imageInput.addEventListener('change', handleImageUpload);
+        }
+
+        // Obsługa zoomu dwoma palcami
+        function setupPinchZoom() {
+            let initialDistance = 0;
+            let currentFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+            
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length === 2) {
+                    initialDistance = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    document.body.classList.add('zooming');
+                }
+            });
+            
+            document.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 2 && initialDistance > 0) {
+                    e.preventDefault();
+                    
+                    const currentDistance = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    
+                    const scale = currentDistance / initialDistance;
+                    const newFontSize = Math.max(12, Math.min(24, currentFontSize * scale));
+                    
+                    document.documentElement.style.fontSize = newFontSize + 'px';
+                }
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                if (e.touches.length < 2) {
+                    initialDistance = 0;
+                    currentFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+                    document.body.classList.remove('zooming');
+                }
+            });
+            
+            // Reset zoom przy dwukrotnym kliknięciu
+            document.addEventListener('dblclick', function(e) {
+                if (e.target === document.body || e.target.classList.contains('container')) {
+                    document.documentElement.style.fontSize = '';
+                }
+            });
+        }
+
+        // Czyszczenie wszystkich danych - tylko dla użytkowników z pełnymi uprawnieniami
+        function clearAllData() {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            if (equipmentList.length === 0) {
+                showStatus('Brak danych do usunięcia', 'error');
+                return;
+            }
+
+            if (confirm('Czy na pewno chcesz usunąć WSZYSTKIE dane? Tej operacji nie można cofnąć!')) {
+                // Usuń dane z Firebase
+                window.clearFirebase();
+                // Lokalna lista zostanie wyczyszczona przez nasłuchiwanie Firebase
+            }
+        }
+
+        // Eksport do Excel - dostępne dla wszystkich użytkowników
+        function exportToExcel() {
+            if (!currentUser) return;
+            
+            if (equipmentList.length === 0) {
+                showStatus('Brak danych do eksportu', 'error');
+                return;
+            }
+
+            try {
+                // Przygotowanie danych do eksportu
+                const exportData = equipmentList.map(item => {
+                    return {
+                        'Numer ewidencyjny': item.inventoryNumber,
+                        'Nazwa sprzętu': item.equipmentName,
+                        'Producent': item.manufacturer,
+                        'Model': item.model,
+                        'Numer seryjny': item.serialNumber,
+                        'Data kalibracji': item.calibrationDate,
+                        'Ważność kalibracji': item.calibrationValidity,
+                        'Dni do wygaśnięcia': item.daysToExpiry,
+                        'Lokalizacja': item.location,
+                        'Status': getStatusText(item.status),
+                        'Miniaturka': item.imageUrl ? 'TAK' : 'NIE',
+                        'Uwagi': item.notes || ''
+                    };
+                });
+
+                // Tworzenie arkusza
+                const ws = XLSX.utils.json_to_sheet(exportData);
+                
+                // Ustawienie właściwości komórek z datami
+                const range = XLSX.utils.decode_range(ws['!ref']);
+                const dateColumns = [5, 6];
+                
+                for (let R = range.s.r + 1; R <= range.e.r; ++R) {
+                    dateColumns.forEach(col => {
+                        const cellAddress = XLSX.utils.encode_cell({r: R, c: col});
+                        if (ws[cellAddress]) {
+                            const dateStr = ws[cellAddress].v;
+                            if (dateStr && typeof dateStr === 'string' && dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                                const parts = dateStr.split('-');
+                                const year = parseInt(parts[0]);
+                                const month = parseInt(parts[1]) - 1;
+                                const day = parseInt(parts[2]);
+                                const date = new Date(year, month, day, 12, 0, 0);
+                                
+                                ws[cellAddress].v = date;
+                                ws[cellAddress].t = 'd';
+                                ws[cellAddress].z = 'dd"."mm"."yyyy';
+                                ws[cellAddress].w = formatDateToDDMMYYYY(dateStr);
+                            }
+                        }
+                    });
+                }
+                
+                // Szerokości kolumn
+                const colWidths = [
+                    {wch: 18}, {wch: 25}, {wch: 15}, {wch: 15}, {wch: 15},
+                    {wch: 15}, {wch: 15}, {wch: 12}, {wch: 15}, {wch: 12},
+                    {wch: 12}, {wch: 25}
+                ];
+                ws['!cols'] = colWidths;
+                
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Sprzęt');
+
+                // Eksport do pliku
+                const today = new Date();
+                const dateStr = today.toISOString().split('T')[0];
+                XLSX.writeFile(wb, `calibra_export_${dateStr}.xlsx`);
+                
+                showStatus('Dane wyeksportowane', 'success');
+            } catch (error) {
+                console.error('Błąd eksportu:', error);
+                showStatus('Błąd podczas eksportu danych', 'error');
+            }
+        }
+
+        // Formatowanie daty do DD.MM.YYYY
+        function formatDateToDDMMYYYY(dateString) {
+            if (!dateString) return '';
+            
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) {
+                if (dateString.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    const parts = dateString.split('-');
+                    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+                }
+                return dateString;
+            }
+            
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+
+        // Import z Excel - tylko dla użytkowników z pełnymi uprawnieniami
+        function importFromExcel() {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            excelInput.click();
+        }
+
+        // Otwarcie kamery - tylko dla użytkowników z pełnymi uprawnieniami
+        function openCamera() {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            cameraContainer.innerHTML = `
+                <div class="camera-modal">
+                    <div class="camera-flash" id="camera-flash"></div>
+                    <video class="camera-preview" id="camera-preview" autoplay playsinline></video>
+                    <div class="camera-top-bar">
+                        <button class="camera-close camera-btn" onclick="closeCamera()">✕</button>
+                        <button class="camera-switch" onclick="switchCamera()">🔄</button>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="camera-capture camera-btn" onclick="capturePhoto()">📸</button>
+                    </div>
+                </div>
+            `;
+            
+            cameraContainer.classList.remove('hidden');
+            
+            // Uruchom kamerę
+            startCamera();
+        }
+
+        // Uruchomienie kamery
+        async function startCamera() {
+            try {
+                // Zatrzymaj poprzedni strumień jeśli istnieje
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                }
+                
+                // Ustawienia kamery
+                const constraints = {
+                    video: {
+                        facingMode: useFrontCamera ? "user" : "environment",
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: false
+                };
+                
+                // Uzyskaj dostęp do kamery
+                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                // Podłącz strumień do elementu video
+                const cameraPreview = document.getElementById('camera-preview');
+                cameraPreview.srcObject = cameraStream;
+                
+            } catch (error) {
+                console.error('Błąd kamery:', error);
+                showStatus('Nie można uzyskać dostępu do kamery', 'error');
+                closeCamera();
+            }
+        }
+
+        // Zamknięcie kamery
+        function closeCamera() {
+            // Zatrzymaj strumień kamery
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            
+            // Ukryj kontener kamery
+            cameraContainer.classList.add('hidden');
+            cameraContainer.innerHTML = '';
+        }
+
+        // Przełączanie między kamerami
+        function switchCamera() {
+            useFrontCamera = !useFrontCamera;
+            startCamera();
+        }
+
+        // Zrobienie zdjęcia
+        function capturePhoto() {
+            const cameraPreview = document.getElementById('camera-preview');
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            
+            // Ustaw rozmiar canvas na rozmiar wideo
+            canvas.width = cameraPreview.videoWidth;
+            canvas.height = cameraPreview.videoHeight;
+            
+            // Narysuj klatkę z wideo na canvas
+            context.drawImage(cameraPreview, 0, 0, canvas.width, canvas.height);
+            
+            // Efekt flesza
+            const flash = document.getElementById('camera-flash');
+            if (flash) {
+                flash.classList.remove('flash-animation');
+                void flash.offsetWidth; // Trigger reflow
+                flash.classList.add('flash-animation');
+            }
+            
+            // Konwertuj canvas na plik (blob)
+            canvas.toBlob(function(blob) {
+                // Utwórz plik z blob
+                const fileName = `photo_${Date.now()}.jpg`;
+                currentImageFile = new File([blob], fileName, { type: 'image/jpeg' });
+                
+                // Podgląd zdjęcia w formularzu
+                const imagePreview = document.getElementById('image-preview');
+                if (imagePreview) {
+                    const url = URL.createObjectURL(blob);
+                    imagePreview.src = url;
+                    imagePreview.style.display = 'block';
+                }
+                
+                // Zamknij kamerę
+                closeCamera();
+                
+                showStatus('Zdjęcie zrobione', 'success');
+            }, 'image/jpeg', 0.8); // jakość 80%
+        }
+
+        // Obsługa przesyłania obrazka z galerii - tylko dla użytkowników z pełnymi uprawnieniami
+        function handleImageUpload(event) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Sprawdź rozmiar pliku (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showStatus('Plik jest za duży (max 5MB)', 'error');
+                return;
+            }
+            
+            // Sprawdź typ pliku
+            if (!file.type.match('image.*')) {
+                showStatus('Wybierz plik graficzny', 'error');
+                return;
+            }
+            
+            currentImageFile = file;
+            
+            // Podgląd obrazka
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('image-preview');
+                if (preview) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Obsługa importu z pliku Excel
+        function handleExcelImport(event) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { 
+                        type: 'array', 
+                        cellDates: false,
+                        cellText: true,
+                        raw: false
+                    });
+                    
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, { 
+                        raw: false,
+                        defval: ''
+                    });
+                    
+                    if (jsonData.length === 0) {
+                        showStatus('Plik nie zawiera danych', 'error');
+                        return;
+                    }
+
+                    const importedEquipment = jsonData.map(item => {
+                        const inventoryNumber = item['Numer ewidencyjny'] || item['inventoryNumber'] || '';
+                        const equipmentName = item['Nazwa sprzętu'] || item['equipmentName'] || '';
+                        const manufacturer = item['Producent'] || item['manufacturer'] || '';
+                        const model = item['Model'] || item['model'] || '';
+                        const serialNumber = item['Numer seryjny'] || item['serialNumber'] || '';
+                        
+                        const calibrationDateRaw = item['Data kalibracji'] || item['calibrationDate'] || '';
+                        const calibrationValidityRaw = item['Ważność kalibracji'] || item['calibrationValidity'] || '';
+                        
+                        let calibrationDate = parseDateFromExcelText(calibrationDateRaw);
+                        let calibrationValidity = parseDateFromExcelText(calibrationValidityRaw);
+                        
+                        const location = item['Lokalizacja'] || item['location'] || '';
+                        const status = parseStatus(item['Status'] || item['status'] || 'active');
+                        const notes = item['Uwagi'] || item['notes'] || '';
+                        const hasImage = item['Miniaturka'] || false;
+
+                        // Obliczanie dni do wygaśnięcia
+                        let daysToExpiry = 0;
+                        if (calibrationValidity) {
+                            const validityDate = parseDateStringToDate(calibrationValidity);
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            const timeDiff = validityDate.getTime() - today.getTime();
+                            daysToExpiry = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                        }
+
+                        return {
+                            id: 'eq_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                            inventoryNumber: inventoryNumber.toString(),
+                            equipmentName: equipmentName.toString(),
+                            manufacturer: manufacturer.toString(),
+                            model: model.toString(),
+                            serialNumber: serialNumber.toString(),
+                            calibrationDate: calibrationDate,
+                            calibrationValidity: calibrationValidity,
+                            daysToExpiry: daysToExpiry,
+                            notes: notes.toString(),
+                            location: location.toString(),
+                            status: status,
+                            imageUrl: null
+                        };
+                    }).filter(item => item.inventoryNumber && item.equipmentName);
+
+                    if (importedEquipment.length === 0) {
+                        showStatus('Brak poprawnych danych', 'error');
+                        return;
+                    }
+
+                    const importOption = confirm(`Znaleziono ${importedEquipment.length} pozycji. Dodaj do istniejących danych? (OK - dodaj, Anuluj - zastąp)`);
+                    
+                    if (importOption) {
+                        equipmentList = [...equipmentList, ...importedEquipment];
+                    } else {
+                        equipmentList = importedEquipment;
+                    }
+
+                    // Zapisz do Firebase
+                    window.saveToFirebase();
+                    
+                    showStatus(`Zaimportowano ${importedEquipment.length} pozycji`, 'success');
+                    
+                } catch (error) {
+                    console.error('Błąd importu:', error);
+                    showStatus('Błąd podczas importu: ' + error.message, 'error');
+                }
+            };
+            
+            reader.onerror = function() {
+                showStatus('Błąd wczytywania pliku', 'error');
+            };
+            
+            reader.readAsArrayBuffer(file);
+            excelInput.value = '';
+        }
+
+        // Funkcja do parsowania dat z Excela
+        function parseDateFromExcelText(dateValue) {
+            if (!dateValue) return new Date().toISOString().split('T')[0];
+            
+            if (typeof dateValue === 'string' && dateValue.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                return dateValue;
+            }
+            
+            if (dateValue instanceof Date) {
+                const year = dateValue.getFullYear();
+                const month = String(dateValue.getMonth() + 1).padStart(2, '0');
+                const day = String(dateValue.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+            
+            if (typeof dateValue === 'string') {
+                const cleanValue = dateValue.trim();
+                
+                if (cleanValue.match(/^\d{1,2}\.\d{1,2}\.\d{4}$/)) {
+                    const parts = cleanValue.split('.');
+                    const day = parts[0].padStart(2, '0');
+                    const month = parts[1].padStart(2, '0');
+                    const year = parts[2];
+                    return `${year}-${month}-${day}`;
+                }
+                
+                if (cleanValue.match(/^\d{1,2}\/\d{1,2}\/\d{4}$/)) {
+                    const parts = cleanValue.split('/');
+                    const day = parts[0].padStart(2, '0');
+                    const month = parts[1].padStart(2, '0');
+                    const year = parts[2];
+                    return `${year}-${month}-${day}`;
+                }
+                
+                if (cleanValue.match(/^\d{4}\.\d{1,2}\.\d{1,2}$/)) {
+                    const parts = cleanValue.split('.');
+                    const year = parts[0];
+                    const month = parts[1].padStart(2, '0');
+                    const day = parts[2].padStart(2, '0');
+                    return `${year}-${month}-${day}`;
+                }
+            }
+            
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // Konwersja stringa daty na obiekt Date
+        function parseDateStringToDate(dateString) {
+            if (!dateString) return new Date();
+            
+            if (dateString.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                const parts = dateString.split('-');
+                const year = parseInt(parts[0]);
+                const month = parseInt(parts[1]) - 1;
+                const day = parseInt(parts[2]);
+                return new Date(year, month, day, 12, 0, 0);
+            }
+            
+            return new Date(dateString);
+        }
+
+        // Parsowanie statusu
+        function parseStatus(statusString) {
+            const statusMap = {
+                'aktywny': 'active',
+                'w kalibracji': 'calibration',
+                'nieużywany': 'unused',
+                'zagubiony': 'lost',
+                'uszkodzony': 'damaged',
+                'active': 'active',
+                'calibration': 'calibration',
+                'unused': 'unused',
+                'lost': 'lost',
+                'damaged': 'damaged'
+            };
+            
+            const lowerStatus = statusString.toLowerCase();
+            return statusMap[lowerStatus] || 'active';
+        }
+
+        // Pokazanie formularza dodawania nowego sprzętu - tylko dla użytkowników z pełnymi uprawnieniami
+        function showAddEquipmentForm() {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            currentEditingId = null;
+            currentImageFile = null;
+            showEquipmentForm('Dodaj nowy sprzęt');
+        }
+
+        // Pokazanie formularza edycji/dodawania sprzętu
+        function showEquipmentForm(title, equipment = null, focusField = null) {
+            const today = new Date().toISOString().split('T')[0];
+            const nextYear = new Date();
+            nextYear.setFullYear(nextYear.getFullYear() + 1);
+            const nextYearStr = nextYear.toISOString().split('T')[0];
+            
+            modalContainer.innerHTML = `
+                <div class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div class="modal-title">${title}</div>
+                            <button class="close-modal" onclick="hideModal()">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="equipment-form-modal" onsubmit="event.preventDefault(); saveEquipment();">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="inventory-number-modal">Numer ewidencyjny</label>
+                                        <input type="text" id="inventory-number-modal" required value="${equipment ? equipment.inventoryNumber : 'BCH8-OQCREF-'}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="equipment-name-modal">Nazwa sprzętu</label>
+                                        <input type="text" id="equipment-name-modal" required value="${equipment ? equipment.equipmentName : ''}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="manufacturer-modal">Producent</label>
+                                        <input type="text" id="manufacturer-modal" required value="${equipment ? equipment.manufacturer : ''}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="model-modal">Model</label>
+                                        <input type="text" id="model-modal" required value="${equipment ? equipment.model : ''}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="serial-number-modal">Numer seryjny</label>
+                                        <input type="text" id="serial-number-modal" required value="${equipment ? equipment.serialNumber : ''}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="calibration-date-modal">Data kalibracji</label>
+                                        <input type="date" id="calibration-date-modal" required value="${equipment ? equipment.calibrationDate : today}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="calibration-validity-modal">Ważność kalibracji</label>
+                                        <input type="date" id="calibration-validity-modal" required value="${equipment ? equipment.calibrationValidity : nextYearStr}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="location-modal">Lokalizacja</label>
+                                        <input type="text" id="location-modal" required value="${equipment ? equipment.location : ''}" ${currentUser.readOnly ? 'readonly' : ''}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="status-modal">Status</label>
+                                        <select id="status-modal" required ${currentUser.readOnly ? 'disabled' : ''}>
+                                            <option value="active" ${equipment && equipment.status === 'active' ? 'selected' : ''}>Aktywny</option>
+                                            <option value="calibration" ${equipment && equipment.status === 'calibration' ? 'selected' : ''}>W kalibracji</option>
+                                            <option value="unused" ${equipment && equipment.status === 'unused' ? 'selected' : ''}>Nieużywany</option>
+                                            <option value="lost" ${equipment && equipment.status === 'lost' ? 'selected' : ''}>Zagubiony</option>
+                                            <option value="damaged" ${equipment && equipment.status === 'damaged' ? 'selected' : ''}>Uszkodzony</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                ${!currentUser.readOnly ? `
+                                <div class="form-group">
+                                    <label>Miniaturka sprzętu</label>
+                                    <div class="thumbnail-controls">
+                                        <button type="button" class="btn btn-success" onclick="openCamera()">📸 Zrób zdjęcie</button>
+                                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('image-input').click()">📁 Wybierz z galerii</button>
+                                    </div>
+                                    <img id="image-preview" class="thumbnail-preview" 
+                                        src="${equipment && equipment.imageUrl ? equipment.imageUrl : ''}" 
+                                        ${equipment && equipment.imageUrl ? 'style="display: block;"' : ''}>
+                                    
+                                    ${equipment && equipment.imageUrl ? `
+                                        <div class="thumbnail-controls">
+                                            <button type="button" class="btn btn-danger" onclick="deleteEquipmentImage('${equipment.id}')">🗑️ Usuń obrazek</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                ` : equipment && equipment.imageUrl ? `
+                                <div class="form-group">
+                                    <label>Miniaturka sprzętu</label>
+                                    <img id="image-preview" class="thumbnail-preview" 
+                                        src="${equipment.imageUrl}" 
+                                        style="display: block;">
+                                </div>
+                                ` : ''}
+                                
+                                <div class="form-group">
+                                    <label for="notes-modal">Uwagi</label>
+                                    <textarea id="notes-modal" rows="2" ${currentUser.readOnly ? 'readonly' : ''}>${equipment ? equipment.notes : ''}</textarea>
+                                </div>
+                                
+                                ${!currentUser.readOnly ? `
+                                <div class="modal-actions">
+                                    <button type="button" class="btn" onclick="hideModal()">Anuluj</button>
+                                    <button type="submit" class="btn btn-success">Zapisz</button>
+                                </div>
+                                ` : `
+                                <div class="modal-actions">
+                                    <button type="button" class="btn" onclick="hideModal()">Zamknij</button>
+                                </div>
+                                `}
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modalContainer.classList.remove('hidden');
+            
+            // Ustawienie automatycznego ustawiania daty ważności tylko dla użytkowników z pełnymi uprawnieniami
+            if (!currentUser.readOnly) {
+                const calibrationDateInput = document.getElementById('calibration-date-modal');
+                const calibrationValidityInput = document.getElementById('calibration-validity-modal');
+                
+                calibrationDateInput.addEventListener('change', function() {
+                    if (this.value) {
+                        const calibrationDate = new Date(this.value);
+                        const validityDate = new Date(calibrationDate);
+                        validityDate.setFullYear(validityDate.getFullYear() + 1);
+                        calibrationValidityInput.value = validityDate.toISOString().split('T')[0];
+                    }
+                });
+                
+                // Auto-focus na wybrane pole
+                setTimeout(() => {
+                    if (focusField === 'calibration-date') {
+                        calibrationDateInput.focus();
+                    } else if (focusField === 'location') {
+                        document.getElementById('location-modal').focus();
+                    } else {
+                        const inventoryNumberInput = document.getElementById('inventory-number-modal');
+                        inventoryNumberInput.focus();
+                        inventoryNumberInput.setSelectionRange(inventoryNumberInput.value.length, inventoryNumberInput.value.length);
+                    }
+                }, 100);
+            }
+        }
+
+        // Usuwanie obrazka urządzenia - tylko dla użytkowników z pełnymi uprawnieniami
+        async function deleteEquipmentImage(equipmentId) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            if (!confirm('Usunąć obrazek tego urządzenia?')) return;
+            
+            const equipment = equipmentList.find(item => item.id === equipmentId);
+            if (!equipment || !equipment.imageUrl) return;
+            
+            try {
+                // Usuń z Firebase (tylko ustaw na null)
+                equipment.imageUrl = null;
+                currentImageFile = null;
+                
+                // Zapisz do Firebase
+                window.saveToFirebase();
+                
+                // Odśwież podgląd
+                const preview = document.getElementById('image-preview');
+                if (preview) {
+                    preview.style.display = 'none';
+                }
+                
+                showStatus('Obrazek usunięty', 'success');
+            } catch (error) {
+                console.error('Błąd usuwania obrazka:', error);
+                showStatus('Błąd usuwania obrazka: ' + error.message, 'error');
+            }
+        }
+
+        // Ukrycie modala
+        function hideModal() {
+            modalContainer.classList.add('hidden');
+            currentImageFile = null;
+            imageInput.value = '';
+            
+            // Zamknij kamerę jeśli jest otwarta
+            closeCamera();
+        }
+
+        // Zapisywanie sprzętu - tylko dla użytkowników z pełnymi uprawnieniami
+        async function saveEquipment() {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            const inventoryNumber = document.getElementById('inventory-number-modal').value.trim();
+            const equipmentName = document.getElementById('equipment-name-modal').value.trim();
+            const manufacturer = document.getElementById('manufacturer-modal').value.trim();
+            const model = document.getElementById('model-modal').value.trim();
+            const serialNumber = document.getElementById('serial-number-modal').value.trim();
+            const calibrationDate = document.getElementById('calibration-date-modal').value;
+            const calibrationValidity = document.getElementById('calibration-validity-modal').value;
+            const location = document.getElementById('location-modal').value.trim();
+            const status = document.getElementById('status-modal').value;
+            const notes = document.getElementById('notes-modal').value.trim();
+            
+            // Walidacja
+            if (!inventoryNumber || !equipmentName || !manufacturer || !model || !serialNumber || !calibrationDate || !calibrationValidity || !location || !status) {
+                showStatus('Wypełnij wszystkie wymagane pola', 'error');
+                return;
+            }
+            
+            const validityDate = new Date(calibrationValidity);
+            const today = new Date();
+            const timeDiff = validityDate.getTime() - today.getTime();
+            const daysToExpiry = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            const equipmentData = {
+                id: currentEditingId || 'eq_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                inventoryNumber: inventoryNumber,
+                equipmentName: equipmentName,
+                manufacturer: manufacturer,
+                model: model,
+                serialNumber: serialNumber,
+                calibrationDate: calibrationDate,
+                calibrationValidity: calibrationValidity,
+                daysToExpiry: daysToExpiry,
+                notes: notes,
+                location: location,
+                status: status,
+                imageUrl: null
+            };
+            
+            const existingIndex = equipmentList.findIndex(item => item.id === equipmentData.id);
+            const existingEquipment = existingIndex !== -1 ? equipmentList[existingIndex] : null;
+            
+            // Zachowaj istniejący obrazek, jeśli nie dodajemy nowego
+            if (existingEquipment && existingEquipment.imageUrl && !currentImageFile) {
+                equipmentData.imageUrl = existingEquipment.imageUrl;
+            }
+            
+            // Przetwórz nowy obrazek jeśli został wybrany
+            if (currentImageFile) {
+                try {
+                    showStatus('Kompresowanie obrazka...', 'info');
+                    console.log('Kompresowanie obrazka dla:', equipmentData.id);
+                    
+                    // Kompresuj obrazek do Base64 (800x600, jakość 70%)
+                    const base64Image = await compressImageToBase64(currentImageFile, 800, 600, 0.7);
+                    
+                    // Sprawdź rozmiar Base64 (max ~500KB)
+                    if (base64Image.length > 500000) {
+                        showStatus('Obrazek jest zbyt duży, kompresuję bardziej...', 'info');
+                        // Jeszcze bardziej skompresuj
+                        const moreCompressed = await compressImageToBase64(currentImageFile, 400, 300, 0.5);
+                        equipmentData.imageUrl = moreCompressed;
+                        console.log('Obrazek ponownie skompresowany do 400x300');
+                    } else {
+                        equipmentData.imageUrl = base64Image;
+                        console.log('Obrazek skompresowany do Base64');
+                    }
+                    
+                } catch (error) {
+                    console.error('Błąd kompresji obrazka:', error);
+                    showStatus('Błąd kompresji obrazka: ' + error.message, 'error');
+                    return;
+                }
+            }
+            
+            if (existingIndex !== -1) {
+                equipmentList[existingIndex] = equipmentData;
+                showStatus('Zaktualizowano', 'success');
+            } else {
+                equipmentList.push(equipmentData);
+                showStatus('Dodano', 'success');
+            }
+            
+            // Zapis do Firebase
+            window.saveToFirebase();
+            
+            renderEquipmentList();
+            updateFilters();
+            hideModal();
+        }
+
+        // Aktualizacja filtrów
+        function updateFilters() {
+            const locations = [...new Set(equipmentList.map(item => item.location))].filter(Boolean);
+            
+            filterLocation.innerHTML = '<option value="">Wszystkie lokalizacje</option>';
+            locations.forEach(location => {
+                const option = document.createElement('option');
+                option.value = location;
+                option.textContent = location;
+                filterLocation.appendChild(option);
+            });
+        }
+
+        // Renderowanie listy sprzętu - POPRAWIONE (bez ikony aparatu)
+        function renderEquipmentList() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const locationFilter = filterLocation.value;
+            const statusFilter = filterStatus.value;
+            
+            let filteredList = equipmentList;
+            
+            if (searchTerm) {
+                filteredList = filteredList.filter(item => 
+                    item.inventoryNumber.toLowerCase().includes(searchTerm) ||
+                    item.equipmentName.toLowerCase().includes(searchTerm) ||
+                    item.manufacturer.toLowerCase().includes(searchTerm) ||
+                    item.model.toLowerCase().includes(searchTerm) ||
+                    item.serialNumber.toLowerCase().includes(searchTerm) ||
+                    (item.notes && item.notes.toLowerCase().includes(searchTerm)) ||
+                    item.location.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (locationFilter) {
+                filteredList = filteredList.filter(item => item.location === locationFilter);
+            }
+            
+            if (statusFilter) {
+                filteredList = filteredList.filter(item => item.status === statusFilter);
+            }
+            
+            // Sortowanie - aktywne z krótkim terminem na górze
+            filteredList.sort((a, b) => {
+                if (a.status === 'active' && b.status !== 'active') return -1;
+                if (a.status !== 'active' && b.status === 'active') return 1;
+                if (a.status === 'active' && b.status === 'active') {
+                    return a.daysToExpiry - b.daysToExpiry;
+                }
+                return 0;
+            });
+            
+            equipmentListDiv.innerHTML = '';
+            
+            if (filteredList.length === 0) {
+                equipmentListDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <div>Brak sprzętu</div>
+                        <div style="margin-top: 8px; font-size: 0.75rem; color: #adb5bd;">${!currentUser.readOnly ? 'Kliknij + aby dodać nowy sprzęt' : 'Brak danych do wyświetlenia'}</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredList.forEach(equipment => {
+                const item = document.createElement('div');
+                
+                let statusClass = '';
+                let daysClass = '';
+                let statusText = '';
+                
+                if (equipment.status !== 'active') {
+                    statusClass = equipment.status;
+                    statusText = getStatusText(equipment.status);
+                } else {
+                    if (equipment.daysToExpiry < 7) {
+                        statusClass = 'danger';
+                        daysClass = 'danger';
+                    } else if (equipment.daysToExpiry <= 30) {
+                        statusClass = 'warning';
+                        daysClass = 'warning';
+                    }
+                }
+                
+                const hasThumbnail = equipment.imageUrl && equipment.imageUrl.length > 0;
+                item.className = `equipment-item ${statusClass} ${hasThumbnail ? 'item-with-thumbnail' : ''}`;
+                item.onclick = (e) => {
+                    // Sprawdź czy kliknięto w status (dni) lub lokalizację
+                    if (e.target.classList.contains('item-status') || 
+                        (e.target.classList.contains('item-detail') && e.target.textContent === equipment.location)) {
+                        e.stopPropagation();
+                        return;
+                    }
+                    showEquipmentDetails(equipment.id);
+                };
+                
+                // Dla użytkowników tylko do odczytu, usuń możliwość edycji poprzez kliknięcie
+                const locationClickHandler = currentUser.readOnly ? '' : `onclick="editEquipmentField('${equipment.id}', 'location')"`;
+                const daysClickHandler = currentUser.readOnly ? '' : `onclick="editEquipmentField('${equipment.id}', 'calibration-date')"`;
+                
+                item.innerHTML = `
+                    ${hasThumbnail ? `
+                        <div class="thumbnail-container">
+                            <img src="${equipment.imageUrl}" alt="${equipment.equipmentName}" class="thumbnail">
+                        </div>
+                    ` : ''}
+                    
+                    <div class="item-number">${equipment.inventoryNumber}</div>
+                    <div class="item-name">${equipment.equipmentName}</div>
+                    <div class="item-details">
+                        <span class="item-detail">${equipment.manufacturer}</span>
+                        <span class="item-detail">${equipment.model}</span>
+                        <span class="item-detail" ${locationClickHandler}>${equipment.location}</span>
+                    </div>
+                    ${equipment.status === 'active' ? 
+                        `<div class="item-status status-days ${daysClass}" ${daysClickHandler}>${getDaysDisplay(equipment.daysToExpiry)}</div>` : 
+                        `<div class="item-status status-text ${equipment.status}">${statusText}</div>`
+                    }
+                `;
+                
+                equipmentListDiv.appendChild(item);
+            });
+        }
+
+        // Formatowanie wyświetlania dni
+        function getDaysDisplay(days) {
+            if (days < 0) {
+                return `+${Math.abs(days)}d`;
+            } else if (days === 0) {
+                return '0d';
+            } else {
+                return `${days}d`;
+            }
+        }
+
+        // Edycja konkretnego pola sprzętu - tylko dla użytkowników z pełnymi uprawnieniami
+        function editEquipmentField(id, field) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showEquipmentDetails(id);
+                return;
+            }
+            
+            const equipment = equipmentList.find(item => item.id === id);
+            if (equipment) {
+                currentEditingId = equipment.id;
+                currentImageFile = null;
+                showEquipmentForm('Edytuj sprzęt', equipment, field);
+            }
+        }
+
+        // Wyświetlanie szczegółów sprzętu w modal
+        function showEquipmentDetails(id) {
+            if (!currentUser) return;
+            
+            const equipment = equipmentList.find(item => item.id === id);
+            if (equipment) {
+                modalContainer.innerHTML = `
+                    <div class="modal-overlay">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <div class="modal-title">Szczegóły sprzętu</div>
+                                <button class="close-modal" onclick="hideModal()">×</button>
+                            </div>
+                            <div class="modal-body">
+                                ${!currentUser.readOnly ? `
+                                <div class="modal-actions-top">
+                                    <button class="btn btn-danger" onclick="deleteEquipment('${equipment.id}')">Usuń</button>
+                                    <button class="btn" onclick="editEquipment('${equipment.id}')">Edytuj</button>
+                                </div>
+                                ` : ''}
+                                
+                                ${equipment.imageUrl ? `
+                                    <div style="text-align: center; margin-bottom: 20px;">
+                                        <img src="${equipment.imageUrl}" alt="${equipment.equipmentName}" 
+                                             style="max-width: 100%; max-height: 200px; border-radius: 8px; border: 1px solid #dee2e6;">
+                                    </div>
+                                ` : ''}
+                                
+                                <div class="detail-row">
+                                    <div class="detail-label">Numer ewidencyjny:</div>
+                                    <div class="detail-value">${equipment.inventoryNumber}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Nazwa sprzętu:</div>
+                                    <div class="detail-value">${equipment.equipmentName}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Producent:</div>
+                                    <div class="detail-value">${equipment.manufacturer}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Model:</div>
+                                    <div class="detail-value">${equipment.model}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Numer seryjny:</div>
+                                    <div class="detail-value">${equipment.serialNumber}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Data kalibracji:</div>
+                                    <div class="detail-value ${!currentUser.readOnly ? 'clickable' : ''}" ${!currentUser.readOnly ? `onclick="editEquipmentField('${equipment.id}', 'calibration-date')"` : ''}>${formatDate(equipment.calibrationDate)}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Ważność kalibracji:</div>
+                                    <div class="detail-value ${!currentUser.readOnly ? 'clickable' : ''}" ${!currentUser.readOnly ? `onclick="editEquipmentField('${equipment.id}', 'calibration-date')"` : ''}>${formatDate(equipment.calibrationValidity)}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Pozostało dni:</div>
+                                    <div class="detail-value ${!currentUser.readOnly ? 'clickable' : ''}" ${!currentUser.readOnly ? `onclick="editEquipmentField('${equipment.id}', 'calibration-date')"` : ''}>${getDaysDisplay(equipment.daysToExpiry)}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Lokalizacja:</div>
+                                    <div class="detail-value ${!currentUser.readOnly ? 'clickable' : ''}" ${!currentUser.readOnly ? `onclick="editEquipmentField('${equipment.id}', 'location')"` : ''}>${equipment.location}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Status:</div>
+                                    <div class="detail-value">${getStatusText(equipment.status)}</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-label">Uwagi:</div>
+                                    <div class="detail-value">${equipment.notes || 'Brak'}</div>
+                                </div>
+                                
+                                ${!currentUser.readOnly ? '' : `
+                                <div class="modal-actions" style="margin-top: 30px;">
+                                    <button type="button" class="btn" onclick="hideModal()">Zamknij</button>
+                                </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                modalContainer.classList.remove('hidden');
+            }
+        }
+
+        // Pobieranie tekstu statusu
+        function getStatusText(status) {
+            const statusMap = {
+                'calibration': 'W kalibracji',
+                'unused': 'Nieużywany',
+                'lost': 'Zagubiony',
+                'damaged': 'Uszkodzony'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Formatowanie daty
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pl-PL');
+        }
+
+        // Edycja sprzętu - tylko dla użytkowników z pełnymi uprawnieniami
+        function editEquipment(id) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            const equipment = equipmentList.find(item => item.id === id);
+            if (equipment) {
+                currentEditingId = equipment.id;
+                currentImageFile = null;
+                showEquipmentForm('Edytuj sprzęt', equipment);
+            }
+        }
+
+        // Usuwanie sprzętu - tylko dla użytkowników z pełnymi uprawnieniami
+        async function deleteEquipment(id) {
+            if (!currentUser) return;
+            
+            // Sprawdź czy użytkownik ma uprawnienia do edycji
+            if (currentUser.readOnly) {
+                showStatus('Brak uprawnień do tej operacji', 'error');
+                return;
+            }
+            
+            if (confirm('Usunąć ten sprzęt?')) {
+                equipmentList = equipmentList.filter(item => item.id !== id);
+                
+                // Zapisz do Firebase
+                window.saveToFirebase();
+                
+                hideModal();
+                showStatus('Usunięto', 'success');
+            }
+        }
+
+        // Wyświetlanie komunikatów statusu
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // Udostępnienie funkcji globalnie
+        window.editEquipment = editEquipment;
+        window.editEquipmentField = editEquipmentField;
+        window.deleteEquipment = deleteEquipment;
+        window.deleteEquipmentImage = deleteEquipmentImage;
+        window.showEquipmentDetails = showEquipmentDetails;
+        window.hideModal = hideModal;
+        window.saveEquipment = saveEquipment;
+        window.openCamera = openCamera;
+        window.closeCamera = closeCamera;
+        window.switchCamera = switchCamera;
+        window.capturePhoto = capturePhoto;
+        window.logout = logout;
+    </script>
+
+    <!-- Firebase initialization - tylko Realtime Database, bez Storage -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBrqGil-2FYCLxt5uwpffaCDXS88I4uKuI",
+            authDomain: "calibra-3153f.firebaseapp.com",
+            databaseURL: "https://calibra-3153f-default-rtdb.firebaseio.com",
+            projectId: "calibra-3153f",
+            storageBucket: "calibra-3153f.firebasestorage.app",
+            messagingSenderId: "29752828059",
+            appId: "1:29752828059:web:efe4b411c503c23c97e63e"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const equipmentRef = ref(db, "equipmentList");
+
+        // 🔄 AUTO-SYNC (ODCZYT)
+        onValue(equipmentRef, (snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                console.log("Dane z Firebase (surowy obiekt):", data);
+                
+                // Konwertuj obiekt na tablicę jeśli potrzebne
+                if (
